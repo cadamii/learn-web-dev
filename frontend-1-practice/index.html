@@ -1,26 +1,191 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Выбор даты и времени — CUT&COLOR</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="logo-badge">CUT&amp;COLOR</div>
+      <nav class="nav">
+        <a href="#" class="nav-link">Услуги</a>
+        <a href="#" class="nav-link">Акции</a>
+        <a href="#" class="nav-link">Мастера</a>
+        <a href="#" class="nav-link">Отзывы</a>
+        <a href="#" class="nav-link">Контакты</a>
+      </nav>
+    </header>
 
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
+    <!-- Индикатор шагов -->
+    <section class="stepper-bar">
+      <div class="stepper-inner">
+        <div class="step done">
+          <span class="step-circle">1</span>
+          <span class="step-label">Выбор мастера</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step done">
+          <span class="step-circle">2</span>
+          <span class="step-label">Выбор услуги</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step active">
+          <span class="step-circle">3</span>
+          <span class="step-label">Дата и время</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <span class="step-circle">4</span>
+          <span class="step-label">Ваши данные</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <span class="step-circle">5</span>
+          <span class="step-label">Подтверждение</span>
+        </div>
+      </div>
+    </section>
 
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
+    <!-- Основной контент -->
+    <main class="main">
+      <div class="page-heading">
+        <span class="step-tag">Шаг 3 из 5</span>
+        <h1 class="page-title">Выберите дату и время:</h1>
+      </div>
 
-    <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
-    </div>
-  </body>
+      <div class="booking-grid">
+        <!-- Левая карточка: Календарь -->
+        <section class="card calendar-card">
+          <div class="calendar-header">
+            <h2 class="card-title">Декабрь 2026</h2>
+            <div class="month-nav">
+              <button class="month-btn" type="button">&lt;</button>
+              <button class="month-btn" type="button">&gt;</button>
+            </div>
+          </div>
+
+          <div class="calendar-table">
+            <div class="weekday-wrap"><span class="weekday">Пн</span></div>
+            <div class="weekday-wrap"><span class="weekday">Вт</span></div>
+            <div class="weekday-wrap"><span class="weekday">Ср</span></div>
+            <div class="weekday-wrap"><span class="weekday">Чт</span></div>
+            <div class="weekday-wrap"><span class="weekday">Пт</span></div>
+            <div class="weekday-wrap"><span class="weekday">Сб</span></div>
+            <div class="weekday-wrap"><span class="weekday">Вс</span></div>
+
+            <button class="day" type="button">1</button>
+            <button class="day" type="button">2</button>
+            <button class="day" type="button">3</button>
+            <button class="day" type="button">4</button>
+            <button class="day" type="button">5</button>
+            <button class="day" type="button">6</button>
+            <button class="day" type="button">7</button>
+
+            <button class="day" type="button">8</button>
+            <button class="day" type="button">9</button>
+            <button class="day" type="button">10</button>
+            <button class="day" type="button">11</button>
+            <button class="day selected" type="button">12</button>
+            <button class="day" type="button">13</button>
+            <button class="day" type="button">14</button>
+
+            <button class="day" type="button">15</button>
+            <button class="day" type="button">16</button>
+            <button class="day" type="button">17</button>
+            <button class="day" type="button">18</button>
+            <button class="day" type="button">19</button>
+            <button class="day" type="button">20</button>
+            <button class="day" type="button">21</button>
+
+            <button class="day" type="button">22</button>
+            <button class="day" type="button">23</button>
+            <button class="day" type="button">24</button>
+            <button class="day" type="button">25</button>
+            <button class="day" type="button">26</button>
+            <button class="day" type="button">27</button>
+            <button class="day" type="button">28</button>
+          </div>
+        </section>
+
+        <!-- Правая карточка: Слоты времени -->
+        <section class="card slots-card">
+          <h2 class="card-title slots-heading">Свободное время на 11 декабря</h2>
+
+          <div class="slots-grid">
+            <button class="slot" type="button">
+              <span class="slot-time">10:00</span>
+            </button>
+            <button class="slot busy" type="button">
+              <span class="slot-time">16:30</span>
+              <span class="slot-status">Занято</span>
+            </button>
+
+            <button class="slot" type="button">
+              <span class="slot-time">11:30</span>
+            </button>
+            <button class="slot busy" type="button">
+              <span class="slot-time">18:00</span>
+              <span class="slot-status">Занято</span>
+            </button>
+
+            <button class="slot selected" type="button">
+              <span class="slot-time">13:00</span>
+            </button>
+            <button class="slot" type="button">
+              <span class="slot-time">19:30</span>
+            </button>
+
+            <button class="slot" type="button">
+              <span class="slot-time">15:00</span>
+            </button>
+            <button class="slot" type="button">
+              <span class="slot-time">20:30</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Нижняя панель с выбором и кнопкой Далее -->
+      <section class="bottom-bar">
+        <div class="selected-summary">
+          <p>Выбрано: 11 декабря, 13:00</p>
+          <p>Мастер: Анна Соколова</p>
+        </div>
+        <button class="next-btn" type="button">Далее</button>
+      </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-col">
+          <div class="logo-badge footer-logo">CUT&amp;COLOR</div>
+          <p class="footer-desc">
+            Студия красоты и ухода за волосами. Работаем ежедневно без выходных.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-title">Контакты:</h3>
+          <p class="footer-text">г. Екатеринбург, ул. Малышева, 42</p>
+          <a href="tel:+73432004589" class="footer-link">+7 (343) 200-45-89</a>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-title">Часы работы:</h3>
+          <p class="footer-text">Пн – Пт: 09:00 – 21:00</p>
+          <p class="footer-text">Сб – Вс: 10:00 – 20:00</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Все права защищены</p>
+      </div>
+    </footer>
+  </div>
+</body>
 </html>
