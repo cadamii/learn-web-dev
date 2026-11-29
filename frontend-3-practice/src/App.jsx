@@ -1,59 +1,114 @@
-// App — корневой компонент приложения.
-//
-// ЗАДАНИЕ
-// --------
-// Перенесите свою страницу выбора даты и времени из нативного JS
-// на React. У вас уже есть:
-//   - готовая вёрстка (HTML);
-//   - готовые стили (CSS);
-//   - рабочий код на нативном JS (валидация дат, рендер календаря,
-//     обработчики кликов, выбор слота).
-//
-// Теперь нужно то же самое сделать в React.
-//
-// ЧТО НУЖНО СДЕЛАТЬ
-// ------------------
-// 1. Разбить страницу на компоненты. Как именно — решайте сами.
-//    Обычно выделяют: шапку, подвал, календарь, сетку слотов,
-//    нижнюю панель.
-//
-// 2. Перенести вёрстку из HTML в JSX. Стили оставить как есть,
-//    просто положить их в тот же проект (например, в src/styles/
-//    или рядом с компонентами).
-//
-// 3. Заменить нативное состояние (переменные + прямые манипуляции
-//    с DOM) на useState. Какие именно данные должны жить в состоянии —
-//    подумайте сами. Скорее всего: текущий месяц, выбранный день,
-//    выбранное время, массив слотов.
-//
-// 4. Рендер календаря и слотов делать через JSX и .map(),
-//    без innerHTML и querySelector.
-//
-// 5. Обработчики кликов — через onClick прямо в JSX,
-//    без addEventListener.
-//
-// 6. Функции для работы с датами, которые вы уже написали
-//    на нативном JS (построение сетки календаря, сравнение дат,
-//    проверка «не раньше сегодня»), можно переиспользовать.
-//    Они чистые — не зависят от React. Создайте файл
-//    src/utils/date.js и перенесите их туда.
-//
-//
-// ПОДСКАЗКА
-// ---------
-// Если что-то не работает или непонятно, как перевести нативный
-// код на React — вернитесь к лекции. Там разбирались все
-// основные приёмы: состояние, пропсы, рендер списков, колбэки.
-//
-// Ниже — пустой каркас. Здесь можно начать писать.
+import { useState } from 'react';
+import Header from './components/Header';
+import Stepper from './components/Stepper';
+import Calendar from './components/Calendar';
+import TimeSlots from './components/TimeSlots';
+import BottomBar from './components/BottomBar';
+import Footer from './components/Footer';
+import { MONTHS_GENITIVE, getSlotsForDate } from './data/date';
 
-function App() {
+const MASTER_NAME = 'Анна Соколова';
+
+export default function App() {
+  const [today] = useState(() => {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return now;
+  });
+
+  const [currentYear, setCurrentYear] = useState(today.getFullYear());
+  const [currentMonth, setCurrentMonth] = useState(today.getMonth());
+  const [selectedDay, setSelectedDay] = useState(today.getDate());
+  const [selectedDate, setSelectedDate] = useState(() => new Date(today));
+
+  const initialSlots = getSlotsForDate(today);
+  const firstAvailable = initialSlots.find((s) => s.available);
+
+  const [slots, setSlots] = useState(initialSlots);
+  const [selectedTime, setSelectedTime] = useState(
+    firstAvailable ? firstAvailable.time : null
+  );
+
+  const handleDayClick = (day) => {
+    const newDate = new Date(currentYear, currentMonth, day);
+    setSelectedDay(day);
+    setSelectedDate(newDate);
+    setSelectedTime(null);
+    setSlots(getSlotsForDate(newDate));
+  };
+
+  const handleTimeSlotClick = (time) => {
+    setSelectedTime(time);
+  };
+
+  const handlePrevMonth = () => {
+    if (currentMonth === 0) {
+      setCurrentMonth(11);
+      setCurrentYear((prev) => prev - 1);
+    } else {
+      setCurrentMonth((prev) => prev - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (currentMonth === 11) {
+      setCurrentMonth(0);
+      setCurrentYear((prev) => prev + 1);
+    } else {
+      setCurrentMonth((prev) => prev + 1);
+    }
+  };
+
+  const handleConfirm = () => {
+    if (!selectedDate || !selectedTime) return;
+    const day = selectedDate.getDate();
+    const month = MONTHS_GENITIVE[selectedDate.getMonth()];
+    const year = selectedDate.getFullYear();
+    alert(
+      `Запись к мастеру (${MASTER_NAME}) на ${day} ${month} ${year} в ${selectedTime} подтверждена!`
+    );
+  };
+
   return (
-    <div>
-      {/* Начните отсюда. Например, разметьте .page, добавьте шапку,
-            основную область, подвал. */}
+    <div className="page">
+      <Header />
+      <Stepper />
+
+      <main className="main">
+        <div className="page-heading">
+          <span className="step-tag">Шаг 3 из 5</span>
+          <h1 className="page-title">Выберите дату и время:</h1>
+        </div>
+
+        <div className="booking-grid">
+          <Calendar
+            currentYear={currentYear}
+            currentMonth={currentMonth}
+            selectedDay={selectedDay}
+            selectedDate={selectedDate}
+            today={today}
+            onPrevMonth={handlePrevMonth}
+            onNextMonth={handleNextMonth}
+            onSelectDay={handleDayClick}
+          />
+
+          <TimeSlots
+            selectedDate={selectedDate}
+            slots={slots}
+            selectedTime={selectedTime}
+            onSelectTime={handleTimeSlotClick}
+          />
+        </div>
+
+        <BottomBar
+          selectedDate={selectedDate}
+          selectedTime={selectedTime}
+          masterName={MASTER_NAME}
+          onConfirm={handleConfirm}
+        />
+      </main>
+
+      <Footer />
     </div>
   );
 }
-
-export default App;
