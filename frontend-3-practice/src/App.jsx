@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import Header from './components/Header';
-import Stepper from './components/Stepper';
-import Calendar from './components/Calendar';
+import Header from '../../frontend-4-practice/src/components/Header';
+import Stepper from '../../frontend-4-practice/src/components/Stepper';
+import Calendar from '../../frontend-4-practice/src/components/Calendar';
 import TimeSlots from './components/TimeSlots';
 import BottomBar from './components/BottomBar';
-import Footer from './components/Footer';
+import Footer from '../../frontend-4-practice/src/components/Footer';
 import { MONTHS_GENITIVE, getSlotsForDate } from './data/date';
 
 const MASTER_NAME = 'Анна Соколова';
